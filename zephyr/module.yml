@@ -1,0 +1,7 @@
+name: wk42
+build:
+  cmake: firmware
+  kconfig: firmware/Kconfig
+  settings:
+    board_root: firmware/zmk-config
+    dts_root: firmware/modules/paw3222-wk42

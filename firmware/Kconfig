@@ -1,0 +1,2 @@
+rsource "zmk-config/Kconfig"
+rsource "modules/paw3222-wk42/Kconfig"

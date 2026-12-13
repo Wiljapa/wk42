@@ -8,8 +8,12 @@ manifest:
       url-base: https://github.com/cormoran
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: sekigon-gonnoc
+      url-base: https://github.com/sekigon-gonnoc
+    - name: wiljapa
+      url-base: https://github.com/Wiljapa
   projects:
-    # ZMK com suporte ao DYA Studio (fork do cormoran, Zephyr 4.1)
+    # ZMK with DYA Studio support (cormoran fork, Zephyr 4.1)
     - name: zmk
       remote: cormoran
       revision: main+dya
@@ -39,7 +43,7 @@ manifest:
           - edtt
           - trusted-firmware-m
           - chre
-    # ---- modulos de recursos do DYA Studio (iguais ao Velvet, sem os de trackball/encoder) ----
+    # ---- DYA Studio feature modules ----
     - name: zmk-module-ble-management
       import: true
     - name: zmk-module-battery-history
@@ -70,5 +74,14 @@ manifest:
     - name: zmk-feature-kscan-diagnostics
     - name: zmk-behavior-runtime-sensor-rotate
       import: true
+    # ---- wk42 drivers (the modified PAW3222 driver lives in this repo) ----
+    - name: zmk-driver-hires-dial
+      remote: sekigon-gonnoc
+      revision: 353a219
+    - name: zmk-driver-pmw3610-with-custom-studio-rpc
+      revision: 5c34ea0
+    - name: dongle-tela
+      remote: wiljapa
+      revision: main
   self:
     path: config

@@ -1,6 +1,0 @@
-name: wk42-dya
-build:
-  cmake: .
-  kconfig: Kconfig
-  settings:
-    board_root: .

@@ -20,8 +20,9 @@ case "$1" in
   *) echo "usage: $0 D|DT|DTF|L|LC|R|bD|bL|bR|bRC"; exit 1 ;;
 esac
 BN=${BN:-$SH}
-podman run --rm -v "$WS":/ws -v "$PWD":/repo -v "$MOD/paw3222-wk42":/m1 -v "$MOD/zmk-driver-hires-dial":/m2 \
+ROOT="$(cd ../.. && pwd)"   # repo root = zephyr module (zephyr/module.yml)
+podman run --rm -v "$WS":/ws -v "$ROOT":/repo -v "$MOD/zmk-driver-hires-dial":/m2 \
   -v "$MOD/zmk-driver-pmw3610":/m3 -v "$MOD/dongle-tela":/m4 -w /ws docker.io/zmkfirmware/zmk-build-arm:stable bash -c \
   "git config --global --add safe.directory '*'; west zephyr-export >/dev/null 2>&1; \
-  west build -p -s zmk/app -d build/$BN -b '$B' $SN -- -DSHIELD='$SH' -DZMK_CONFIG=/repo/config -DZMK_EXTRA_MODULES='/repo;/m1;/m2;/m3;/m4' $CM 2>&1 | tail -${2:-40}"
+  west build -p -s zmk/app -d build/$BN -b '$B' $SN -- -DSHIELD='$SH' -DZMK_CONFIG=/repo/config -DZMK_EXTRA_MODULES='/repo;/m2;/m3;/m4' $CM 2>&1 | tail -${2:-40}"
 cp "$WS/build/$BN/zephyr/zmk.uf2" "out/$BN.uf2" && ls -la "out/$BN.uf2"

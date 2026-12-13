@@ -56,7 +56,7 @@ Details and wiring: [docs/alternatives.md](docs/alternatives.md).
 | [`pcb/`](pcb/) | KiCad boards (left/right), **Gerbers for JLCPCB**, layer PDFs, footprints, Ergogen config, generation scripts |
 | [`case/`](case/) | OpenSCAD sources and STLs: case, trackball cup, dial cap, reset pin |
 | [`dongle/`](dongle/) | Small swivel dongle with 1.14" screen: OpenSCAD + STLs |
-| [`firmware/`](firmware/) | ZMK shields (halves, dongle, dongle-less mode, `wk42b` alternative parts), modified PAW3222 driver |
+| [`firmware/`](firmware/) | ZMK shields (halves, dongle, dongle-less mode, `wk42b` alternative parts), modified PAW3222 driver. **Fork the repo and GitHub Actions builds every `.uf2`** ([how](firmware/README.md#build-it-on-github-easiest)) |
 | [`keycaps/`](keycaps/) | Which keycaps fit and how they were adjusted (links only) |
 | [`docs/`](docs/) | [Build notes](docs/v1-build-notes.md), [alternatives](docs/alternatives.md), [connections / "schematic"](docs/schematic.md), [keymap](docs/keymap.md), [v2 ideas](docs/v2-ideas.md), images and photos |
 
