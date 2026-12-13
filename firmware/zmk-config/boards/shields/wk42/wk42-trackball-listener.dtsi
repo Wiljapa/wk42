@@ -1,0 +1,46 @@
+/*
+ * Listener da bola (no central). TB_DEVICE = &trackball (bola na mesma placa) ou &trackball_split (vem do split).
+ * mouse_runtime_input_processor: velocidade, rotacao, inverter X/Y E a camada MOUSE automatica,
+ * tudo ajustavel no DYA Studio (12-12: camada MOUSE passou do zip_temp_layer fixo para a do DYA).
+ * Mexeu a bola: camada MOUSE (cliques em H/J/K) ate 1,2 s parada. Segurando RAISE: a bola rola a tela.
+ * Obs.: rotacao do DYA e imprecisa com este sensor -> deixar 0 e girar no driver (PAW3222_ROTATION_DEG).
+ */
+#include <input/processors.dtsi>
+#include <input/processors/runtime-input-processor.dtsi>
+#include "wk42-layers.h"
+
+/* 12-12 v2: a camada temporaria do DYA nao ligou (ajuste salvo antes no DYA tem prioridade).
+ * Se WK42_MOUSE_DYA nao estiver definido, usa a do ZMK (zip_temp_layer) com tempo fixo, que sempre funciona. */
+#ifdef WK42_MOUSE_DYA
+&mouse_runtime_input_processor {
+    temp-layer-enabled;
+    temp-layer = <MOUSE>;
+    temp-layer-activation-delay-ms = <150>;
+    temp-layer-deactivation-delay-ms = <1200>;
+};
+#define WK42_TEMP_LAYER
+#else
+#define WK42_TEMP_LAYER &zip_temp_layer MOUSE 1500
+&zip_temp_layer {
+    require-prior-idle-ms = <150>;
+    excluded-positions = <15 16 17 18 19 20 24 35 36 37 40>;   /* D F G + H J K (cliques), shifts, alt, ctrl, super */
+};
+#endif
+
+/* 12-13: rolar a bola para cima rolava a pagina para baixo -> inverte o Y so da rolagem (RAISE).
+ * Se mudar no DYA (processador "scroll", Invert Y), o valor salvo la vale por cima deste. */
+&scroll_runtime_input_processor {
+    y-invert;
+};
+
+/ {
+    trackball_listener: trackball_listener {
+        compatible = "zmk,input-listener";
+        device = <TB_DEVICE>;
+        input-processors = <&mouse_runtime_input_processor WK42_TEMP_LAYER>;
+        rolagem {
+            layers = <RAISE>;
+            input-processors = <&mouse_runtime_input_processor &zip_xy_to_scroll_mapper &scroll_runtime_input_processor>;
+        };
+    };
+};

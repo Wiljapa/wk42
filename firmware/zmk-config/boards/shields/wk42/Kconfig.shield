@@ -1,0 +1,23 @@
+# wk42 em modo dongle: as duas metades sao perifericas e o dongle (Pro Micro) e o central
+config SHIELD_WK42_L
+    def_bool $(shields_list_contains,wk42_L)
+config SHIELD_WK42_R
+    def_bool $(shields_list_contains,wk42_R)
+config SHIELD_WK42_DONGLE
+    def_bool $(shields_list_contains,wk42_dongle)
+# LC = esquerda CENTRAL sem dongle (DYA Studio pelo USB/Bluetooth da esquerda); a direita usa o mesmo wk42_R
+config SHIELD_WK42_LC
+    def_bool $(shields_list_contains,wk42_LC)
+
+# wk42b (PMW3610 + roller MEH01): L e R perifericos com dongle; RC = direita central sem dongle
+config SHIELD_WK42B_L
+    def_bool $(shields_list_contains,wk42b_L)
+config SHIELD_WK42B_R
+    def_bool $(shields_list_contains,wk42b_R)
+config SHIELD_WK42B_RC
+    def_bool $(shields_list_contains,wk42b_RC)
+config SHIELD_WK42B_DONGLE
+    def_bool $(shields_list_contains,wk42b_dongle)
+# tela 1,14" (ST7789 135x240) no dongle do wk42: usar junto com dongle_screen (modulo dongle-tela)
+config SHIELD_WK42_TELA114
+    def_bool $(shields_list_contains,wk42_tela114)

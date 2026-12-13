@@ -1,0 +1,14 @@
+
+menuconfig PAW3222
+    bool "PAW3222 mouse optical sensor"
+  select SPI
+    help
+      Enable PAW3222 mouse optical sensor.
+
+if PAW3222
+config PAW3222_ROTATION_DEG
+    int "Rotacao do sensor em graus (wk42: sensor girado no copo)"
+    default 0
+    help
+      Gira o movimento (x, y) do sensor por este angulo antes de reportar.
+endif

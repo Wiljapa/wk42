@@ -1,0 +1,13 @@
+file_format: "1"
+id: wk42
+name: wk42
+type: shield
+url: https://github.com/zmkfirmware/zmk
+requires: [xiao_ble]
+features:
+  - keys
+siblings:
+  - wk42_L
+  - wk42_R
+  - wk42_dongle
+  - wk42_LC

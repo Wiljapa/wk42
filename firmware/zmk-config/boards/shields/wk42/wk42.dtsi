@@ -1,0 +1,15 @@
+/* wk42 - metade (XIAO nRF52840). Matriz charlieplex de 7 pinos, sem pino de interrupcao (placa v1). */
+#include "wk42-transform.dtsi"
+#include "wk42-layouts.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &layout_0;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-charlieplex";
+        wakeup-source;
+    };
+};

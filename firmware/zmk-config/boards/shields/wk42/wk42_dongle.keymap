@@ -1,0 +1,15 @@
+/* wk42 (seu): dial hires do sekigon na esquerda, PAW3222 na direita. Keymap comum em wk42-keymap.dtsi. */
+#include <behaviors/hires_dial.dtsi>
+#define SENSOR_BASE  &hires_dial_scroll 50 1
+#define SENSOR_LOWER &hires_dial_encoder C_VOL_UP C_VOL_DN
+#include "wk42-keymap.dtsi"
+
+&hires_dial_scroll { sensor = <&hires_dial>; };
+&hires_dial_encoder { sensor = <&hires_dial>; };
+
+/ {
+    dial_scroll_listener {
+        compatible = "zmk,input-listener";
+        device = <&hires_dial_scroll>;
+    };
+};

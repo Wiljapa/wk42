@@ -1,0 +1,18 @@
+/* wk42 - ESQUERDA como central (SEM dongle): keymap e DYA Studio aqui; dial na propria placa;
+ * a bola vem da direita (wk42_R, o mesmo firmware do modo dongle) pelo input split. */
+#include "wk42_L.overlay"
+#include <input/processors.dtsi>
+
+/ {
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        trackball_split: trackball_split@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+        };
+    };
+};
+
+#define TB_DEVICE &trackball_split
+#include "wk42-trackball-listener.dtsi"

@@ -1,0 +1,27 @@
+/*
+ * Transformacao comum das duas metades e do dongle (posicoes 0-42).
+ * Charlieplex: cada metade le RC(linha, coluna) com 0-6. A direita usa col-offset = 7.
+ * Ordem: fileira 1 (E 6 + D 6), fileira 2, fileira 3, polegares E (fora->dentro),
+ * polegares D (dentro->fora), apertar o dial (pos. 42).
+ */
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/* pos. 42 = clique do dial/roller: wk42 = RC(7,0) (kscan direto); wk42b (roller MEH01) = RC(5,3) (na matriz) */
+#ifndef WK42_P42
+#define WK42_P42 RC(7,0)
+#endif
+
+/ {
+    default_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        rows = <8>;
+        columns = <14>;
+        map = <
+RC(6,0) RC(0,6) RC(5,0) RC(0,5) RC(4,0) RC(0,4)    RC(0,11) RC(4,7) RC(0,12) RC(5,7) RC(0,13) RC(6,7)
+RC(6,1) RC(1,6) RC(5,1) RC(1,5) RC(4,1) RC(1,4)    RC(1,11) RC(4,8) RC(1,12) RC(5,8) RC(1,13) RC(6,8)
+RC(6,2) RC(2,6) RC(5,2) RC(2,5) RC(4,2) RC(2,4)    RC(2,11) RC(4,9) RC(2,12) RC(5,9) RC(2,13) RC(6,9)
+                RC(3,4) RC(4,3) RC(3,5)            RC(3,12) RC(4,10) RC(3,11)   /* 12-12: direita estava espelhada */
+                                   WK42_P42
+        >;
+    };
+};

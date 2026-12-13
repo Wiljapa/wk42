@@ -1,0 +1,44 @@
+meta:
+  engine: 4.1.0
+  name: wk42_right
+units:
+  kx: 18
+  ky: 17
+points:
+  zones:
+    matrix:
+      key:
+        spread: kx
+        padding: ky
+      columns:
+        inner:
+        index:
+          key.stagger: 2
+        middle:
+          key.stagger: 2.5
+        ring:
+          key.stagger: -2.5
+        pinky:
+          key.stagger: -9
+          key.splay: -4
+          key.origin: [0, ky]
+          key.spread: kx+0.5
+        outer:
+          key.stagger: -8
+          key.spread: kx+0.5
+      rows:
+        bottom:
+        home:
+        top:
+    thumbnear:
+      anchor: {ref: matrix_inner_bottom, shift: [25, -17.5]}
+      columns: {k: }
+      rows: {t: }
+    thumbmid:
+      anchor: {ref: matrix_inner_bottom, shift: [6, -19], rotate: 10}
+      columns: {k: }
+      rows: {t: }
+    thumbfar:
+      anchor: {ref: matrix_inner_bottom, shift: [-12.5, -23.5], rotate: 22}
+      columns: {k: }
+      rows: {t: }

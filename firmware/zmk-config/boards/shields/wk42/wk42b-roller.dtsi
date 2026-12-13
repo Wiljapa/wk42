@@ -1,0 +1,20 @@
+/*
+ * Roller MEH01 (encoder de roda de mouse Kailh) nos furos do roller da placa esquerda:
+ * A -> furo A (ROT_A = D7), comum -> furo B (GND), B -> furo C (ROT_B = D8).
+ * ROLLER_STATUS = "okay" na metade esquerda; "disabled" no central (so declara o sensor).
+ */
+/ {
+    roller: roller {
+        compatible = "alps,ec11";
+        a-gpios = <&gpio1 12 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;   /* D7 = P1.12 */
+        b-gpios = <&gpio1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;   /* D8 = P1.13 */
+        steps = <96>;
+        status = ROLLER_STATUS;
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&roller>;
+        triggers-per-rotation = <24>;
+    };
+};

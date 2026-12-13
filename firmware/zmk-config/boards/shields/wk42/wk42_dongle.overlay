@@ -1,0 +1,50 @@
+/*
+ * Dongle do wk42 (Pro Micro nRF52840): central sem matriz (teclado simulado).
+ * Mesma transformacao e layout das metades. A tela de 1,14" entra depois (shield proprio).
+ */
+#include "wk42-transform.dtsi"
+#include "wk42-layouts.dtsi"
+#include "wk42-layers.h"
+#include <input/processors.dtsi>
+#include <input/processors/runtime-input-processor.dtsi>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &layout_0;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+
+    /* O dial fisico fica na esquerda; aqui e o "dial remoto" que recebe as voltas pelo split. */
+    hires_dial: remote_hires_dial {
+        compatible = "sekigon,remote-hires-dial";
+        counts-per-revolution = <1275>;
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&hires_dial>;
+        triggers-per-rotation = <20>;
+    };
+
+    /* Trackball da direita chega pelo input split (reg 0 = o mesmo da metade direita). */
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        trackball_split: trackball_split@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+        };
+    };
+
+};
+
+/* bola: listener comum (camada MOUSE e tempos ajustaveis no DYA) */
+#define TB_DEVICE &trackball_split
+#include "wk42-trackball-listener.dtsi"

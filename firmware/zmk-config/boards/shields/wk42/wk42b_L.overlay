@@ -1,0 +1,26 @@
+/* wk42b - metade ESQUERDA com roller MEH01. O clique do roller fica na matriz: RC(5,3) (diodo D99 da placa). */
+#define WK42_P42 RC(5,3)
+#include "wk42.dtsi"
+
+&kscan0 {
+    gpios
+        = <&xiao_d 0 GPIO_ACTIVE_HIGH>  /* R0 */
+        , <&xiao_d 1 GPIO_ACTIVE_HIGH>  /* R1 */
+        , <&xiao_d 2 GPIO_ACTIVE_HIGH>  /* R2 */
+        , <&xiao_d 3 GPIO_ACTIVE_HIGH>  /* R3 */
+        , <&xiao_d 4 GPIO_ACTIVE_HIGH>  /* C0 */
+        , <&xiao_d 5 GPIO_ACTIVE_HIGH>  /* C1 */
+        , <&xiao_d 6 GPIO_ACTIVE_HIGH>  /* C2 */
+        ;
+};
+
+&i2c1 { status = "disabled"; };
+&spi2 { status = "disabled"; };
+
+#define ROLLER_STATUS "okay"
+#include "wk42b-roller.dtsi"
+
+/* acordar com o Enter (polegar de dentro) */
+#define WAKE_DRIVE &gpio0 29  /* D3 */
+#define WAKE_READ &gpio0 5    /* D5 */
+#include "wk42-acordar.dtsi"

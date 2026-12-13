@@ -1,0 +1,11 @@
+/*
+ * Tela 1,14" ST7789 (135x240) no dongle pequeno do wk42.
+ * Vem depois do dongle_screen na lista de shields e troca so o tamanho da tela.
+ * Pinos iguais ao dongle do Sofle 2: SCL 017, SDA 020, RES 011, DC 104, CS 106, BLK 010.
+ */
+&st7789 {
+    width = <135>;
+    height = <240>;
+    x-offset = <52>;
+    y-offset = <40>;
+};

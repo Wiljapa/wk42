@@ -1,0 +1,95 @@
+#include "wk42.dtsi"
+
+/* Esquerda: transformacao comum em wk42-transform.dtsi (o PUSH do dial e a linha 7). */
+
+&kscan0 {
+    gpios
+        = <&xiao_d 0 GPIO_ACTIVE_HIGH>  /* R0 */
+        , <&xiao_d 1 GPIO_ACTIVE_HIGH>  /* R1 */
+        , <&xiao_d 2 GPIO_ACTIVE_HIGH>  /* R2 */
+        , <&xiao_d 3 GPIO_ACTIVE_HIGH>  /* R3 */
+        , <&xiao_d 4 GPIO_ACTIVE_HIGH>  /* C0 */
+        , <&xiao_d 5 GPIO_ACTIVE_HIGH>  /* C1 */
+        , <&xiao_d 6 GPIO_ACTIVE_HIGH>  /* C2 */
+        ;
+};
+
+/*
+ * 12-09: DIAL (sekigon hires-dial, I2C 0x75)
+ * 12-09: flat do dial INVERTE a ordem (medido: furo 1 = GND). Fios ficaram:
+ * SDA = D9 (P1.14)  SCL = D10 (P1.15)  MOTION = D7 (P1.12, furo A do roller)  PUSH = D8 (P1.13, furo C)
+ * spi2 da placa usa D8-D10 -> desligado. i2c1 remapeado para D7/D8 (pull-up interno ligado tambem, alem dos 4,7k).
+ */
+#include <dt-bindings/pinctrl/nrf-pinctrl.h>
+#include <dt-bindings/i2c/i2c.h>
+
+&spi2 { status = "disabled"; };
+
+&pinctrl {
+    i2c1_dial_default: i2c1_dial_default {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 1, 14)>,
+                <NRF_PSEL(TWIM_SCL, 1, 15)>;
+            bias-pull-up;
+        };
+    };
+    i2c1_dial_sleep: i2c1_dial_sleep {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 1, 14)>,
+                <NRF_PSEL(TWIM_SCL, 1, 15)>;
+            low-power-enable;
+        };
+    };
+};
+
+&i2c1 {
+    status = "okay";
+    compatible = "nordic,nrf-twim";
+    pinctrl-0 = <&i2c1_dial_default>;
+    pinctrl-1 = <&i2c1_dial_sleep>;
+    pinctrl-names = "default", "sleep";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+
+    hires_dial: hires_dial@75 {
+        status = "okay";
+        compatible = "sekigon,hires-dial";
+        reg = <0x75>;
+        res-cpi = <1275>;
+        counts-per-revolution = <1275>;
+        motion-read-interval-ms = <8>;
+        motion-gpios = <&gpio1 12 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+};
+
+/* PUSH do dial = tecla extra (kscan direto) junto com a matriz -> linha 7 */
+/ {
+    chosen { zmk,kscan = &kscan_comp; };
+
+    kscan_push: kscan_push {
+        compatible = "zmk,kscan-gpio-direct";
+        input-gpios = <&gpio1 13 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+
+    kscan_comp: kscan_comp {
+        compatible = "zmk,kscan-composite";
+        rows = <8>;
+        columns = <7>;
+        matriz { kscan = <&kscan0>; };
+        push { kscan = <&kscan_push>; row-offset = <7>; };
+    };
+};
+
+
+/* O dial manda as voltas para o dongle como sensor do split (indice 0, igual no dongle). */
+/ {
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&hires_dial>;
+        triggers-per-rotation = <20>;
+    };
+};
+
+/* acordar com o Enter (polegar de dentro) */
+#define WAKE_DRIVE &gpio0 29  /* D3 */
+#define WAKE_READ &gpio0 5    /* D5 */
+#include "wk42-acordar.dtsi"

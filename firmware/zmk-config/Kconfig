@@ -1,0 +1,7 @@
+config WK42_SOFT_OFF_ON_SLEEP
+    bool "wk42: ao dormir por inatividade, desligar (soft off) com tecla de acordar"
+    depends on ZMK_SLEEP && ZMK_PM_SOFT_OFF
+    help
+      A placa v1 usa charlieplex sem pino de interrupcao, entao o sono normal do ZMK nao acorda
+      por tecla. Ao entrar em SLEEP, chama zmk_pm_soft_off(), que arma o zmk,gpio-key-wakeup-trigger
+      (uma tecla escolhida: Enter na esquerda, Espaco na direita).

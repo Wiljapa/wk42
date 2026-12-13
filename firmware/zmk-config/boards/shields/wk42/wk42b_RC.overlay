@@ -1,0 +1,15 @@
+/* wk42b - DIREITA como central (SEM dongle): keymap aqui, bola na propria placa, esquerda pareia com ela. */
+#define WK42_P42 RC(5,3)
+#include "wk42.dtsi"
+#include "wk42b-R-hw.dtsi"
+
+#define ROLLER_STATUS "disabled"
+#include "wk42b-roller.dtsi"
+
+#define TB_DEVICE &trackball
+#include "wk42-trackball-listener.dtsi"
+
+/* acordar com o Espaco (polegar de dentro) */
+#define WAKE_DRIVE &gpio0 4   /* D4 */
+#define WAKE_READ &gpio1 12   /* D7 */
+#include "wk42-acordar.dtsi"

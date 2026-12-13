@@ -1,0 +1,27 @@
+/*
+ * Tecla de acordar (soft off). Antes de desligar, o firmware liga WAKE_DRIVE (o pino que "dirige"
+ * a tecla) e espera WAKE_READ subir (o pino que "le"), atraves da chave e do diodo da propria tecla.
+ * Esquerda: Enter/LOWER = RC(3,5) -> dirige R3 (D3 = P0.29), le C1 (D5 = P0.05).
+ * Direita:  Espaco/RAISE = local RC(3,5) -> dirige R3 (D4 = P0.04), le C1 (D8 = P1.13) (era C0/D7 antes da troca dos polegares 12-12).
+ * (usa &gpio0/&gpio1 direto: o driver precisa do controlador real, nao do conector xiao_d)
+ */
+/ {
+    teclas_acordar {
+        compatible = "gpio-keys";
+        tecla_acordar: tecla_acordar {
+            gpios = <WAKE_READ (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+        };
+    };
+
+    acordar: acordar {
+        compatible = "zmk,gpio-key-wakeup-trigger";
+        trigger = <&tecla_acordar>;
+        wakeup-source;
+        extra-gpios = <WAKE_DRIVE GPIO_ACTIVE_HIGH>;
+    };
+
+    fontes_acordar {
+        compatible = "zmk,soft-off-wakeup-sources";
+        wakeup-sources = <&acordar>;
+    };
+};

@@ -1,0 +1,5 @@
+if(CONFIG_WK42_SOFT_OFF_ON_SLEEP)
+  zephyr_library()
+  zephyr_library_sources(src/soft_off_on_sleep.c)
+  zephyr_library_include_directories(${ZEPHYR_BASE}/../zmk/app/include)
+endif()

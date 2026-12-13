@@ -1,0 +1,85 @@
+if SHIELD_WK42_L || SHIELD_WK42_R || SHIELD_WK42_DONGLE
+config ZMK_SPLIT
+    default y
+endif
+
+if SHIELD_WK42_DONGLE
+config ZMK_KEYBOARD_NAME
+    default "wk42"
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+endif
+
+# trackball na direita (o sensor roda na metade; os movimentos vao para o dongle)
+if SHIELD_WK42_R
+config ZMK_POINTING
+    default y
+config PAW3222
+    default y
+config PAW3222_ROTATION_DEG
+    default 90    # 12-12: medido na case com DYA rotacao 0: desvio -135 (frente e direita) -> 225 - 135
+endif
+
+# dial na esquerda
+if SHIELD_WK42_L
+config SENSOR
+    default y
+config ZMK_HIRES_DIAL
+    default y
+endif
+
+if SHIELD_WK42_DONGLE
+config ZMK_POINTING
+    default y
+config SENSOR
+    default y
+config ZMK_HIRES_DIAL
+    default y
+config ZMK_HIRES_DIAL_SCROLL
+    default y
+endif
+
+# ===================== wk42 SEM DONGLE: esquerda central (LC) =====================
+if SHIELD_WK42_LC
+config ZMK_SPLIT
+    default y
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+config ZMK_KEYBOARD_NAME
+    default "wk42"
+config ZMK_POINTING
+    default y
+config SENSOR
+    default y
+config ZMK_HIRES_DIAL
+    default y
+config ZMK_HIRES_DIAL_SCROLL
+    default y
+endif
+
+# ===================== wk42b (PMW3610 + roller MEH01) =====================
+if SHIELD_WK42B_L || SHIELD_WK42B_R || SHIELD_WK42B_RC || SHIELD_WK42B_DONGLE
+config ZMK_SPLIT
+    default y
+endif
+
+if SHIELD_WK42B_RC || SHIELD_WK42B_DONGLE
+config ZMK_KEYBOARD_NAME
+    default "wk42"
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+config ZMK_POINTING
+    default y
+endif
+
+if SHIELD_WK42B_R || SHIELD_WK42B_RC
+config ZMK_POINTING
+    default y
+config PMW3610
+    default y
+endif
+
+if SHIELD_WK42B_L
+config EC11
+    default y
+endif

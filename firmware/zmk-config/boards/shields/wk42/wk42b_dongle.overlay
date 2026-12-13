@@ -1,0 +1,31 @@
+/* wk42b - dongle (Pro Micro nRF52840): central sem matriz. Bola e roller chegam pelo split. */
+#define WK42_P42 RC(5,3)
+#include "wk42-transform.dtsi"
+#include "wk42-layouts.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &layout_0;
+    };
+    kscan0: kscan {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        trackball_split: trackball_split@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+        };
+    };
+};
+
+#define ROLLER_STATUS "disabled"
+#include "wk42b-roller.dtsi"
+
+#define TB_DEVICE &trackball_split
+#include "wk42-trackball-listener.dtsi"
