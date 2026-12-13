@@ -6,11 +6,19 @@ A 42-key wireless split keyboard with Choc switches, a **25 mm trackball** on th
 > This is the first revision. It is in daily use, but a few things had to be fixed by hand
 > (see [docs/v1-build-notes.md](docs/v1-build-notes.md)). Read that page before ordering PCBs.
 
-![right half](docs/images/render-right-assembled.png)
+![wk42 right half](docs/images/case-right.png)
 
-| PCB right (top) | PCB left (bottom) |
+## Gallery
+
+> Renders from the files in this repo. Photos of the real build: coming soon.
+
+| | |
 |---|---|
-| ![](docs/images/pcb-R-top.png) | ![](docs/images/pcb-L-bottom.png) |
+| ![](docs/images/case-right.png) Right half: trackball | ![](docs/images/case-left.png) Left half: dial |
+| ![](docs/images/case-right-exploded.png) Right half, exploded | ![](docs/images/case-left-exploded.png) Left half, exploded |
+| ![](docs/images/pcb-R-top.png) Right PCB, top | ![](docs/images/pcb-L-bottom.png) Left PCB, bottom (sockets and diodes) |
+| ![](docs/images/dongle.png) Dongle head (1.14" screen) | ![](docs/images/dongle-base.png) Dongle base tray |
+| ![](docs/images/trackball-cup.png) Trackball cup (3 bearings) | |
 
 <!-- Photos: put them in docs/photos/ and link them here, e.g.
 ![wk42](docs/photos/wk42-top.jpg)
