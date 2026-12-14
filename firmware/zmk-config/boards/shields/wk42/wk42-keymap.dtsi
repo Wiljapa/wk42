@@ -77,7 +77,7 @@
 &kp TAB   &kp A &kp S &kp D &kp F &kp G     &kp H &kp J &kp K     &kp L   &kp SEMI &kp SQT
 &kp LSHFT &kp Z &kp X &kp C &kp V &kp B     &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp RSHFT
           &kp LALT &kp LCTRL &lt_ent LOWER RET     &lt_spc RAISE SPACE &kp LGUI &til
-                                  &mkp MCLK
+                                  &mkp MCLK  &none
             >;
             sensor-bindings = <SENSOR_BASE>;
         };
@@ -89,7 +89,7 @@
 &kp UNDER &kp LPAR &kp RPAR &kp LBKT &kp RBKT &kp PIPE     &kp PLUS  &kp N4 &kp N5 &kp N6 &kp FSLH &kp RET
 &kp BSLH &kp CARET &kp AMPS CEDILHA &kp LBRC &kp RBRC      &kp EQUAL &kp N1 &kp N2 &kp N3 &kp COMMA &kp DOT
           ___ ___ ___     &lt_zero RAISE N0 ___ ___
-                    &kp C_MUTE
+                    &kp C_MUTE  &none
             >;
             sensor-bindings = <SENSOR_LOWER>;
         };
@@ -101,7 +101,7 @@ xxx       &kp PSCRN  &kp INS    &kp K_CMENU COPIAR_T   COLAR_T        &kp PG_UP 
 xxx       &kp LGUI   &kp LALT   &kp LCTRL   &kp LSHFT  xxx            &kp PG_DN   &kp LEFT &kp DOWN &kp RIGHT xxx &kp BSPC
 &kp CAPS  &kp LC(Z)  &kp LC(X)  &kp LC(C)   &kp LC(V)  &kp LC(L)      &kp LC(U)   xxx      xxx      xxx       xxx xxx
           ___ ___ ___     ___ ___ ___
-                    ___
+                    ___  &none
             >;
         };
 
@@ -112,7 +112,7 @@ xxx       &kp LGUI   &kp LALT   &kp LCTRL   &kp LSHFT  xxx            &kp PG_DN 
 &out OUT_USB &kp F23      &kp F24      &kp F21      &kp F20      xxx              xxx &kp F4 &kp F5 &kp F6 &kp F11 xxx
 &out OUT_BLE xxx          xxx          xxx          &sys_reset   &bootloader      xxx &kp F1 &kp F2 &kp F3 &kp F10 &bootloader
           ___ ___ ___     ___ ___ ___
-                    ___
+                    ___  &none
             >;
         };
 
@@ -123,7 +123,7 @@ ___ ___ ___ ___ ___ ___     ___ ___        ___        ___        ___ ___
 ___ ___ ___ &mkp RCLK &mkp MCLK &mkp LCLK     &mkp LCLK &mkp MCLK &mkp RCLK  ___  ___ ___
 ___ ___ ___ ___ ___ ___     ___ ___        ___        ___        ___ ___
           ___ ___ ___     ___ ___ ___
-                    ___
+                    ___  &none
             >;
         };
     };
